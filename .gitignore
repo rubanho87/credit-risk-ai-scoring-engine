@@ -1,0 +1,12 @@
+# Modèles entraînés
+mlops/models/
+*.joblib
+*.pkl
+
+# Données brutes volumineuses
+data/raw/
+*.zip
+*.tar.gz
+
+# Fichiers Jupyter
+.ipynb_checkpoints/
