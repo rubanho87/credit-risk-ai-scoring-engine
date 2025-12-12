@@ -16,15 +16,21 @@ The goal is to show how a digital bank / micro-finance / BNPL provider could:
 ## 1. Context
 
 In a traditional bank, a loan officer reads documents and decides manually.  
-In a **digital bank or BNPL**, the decision must be taken in a few seconds, automatically.
+In a **digital bank or BNPL** journey, the decision must be taken in a few seconds, automatically.
 
 This project simulates such an engine:
 
-- Input: customer characteristics + past payment behaviour.
-- Output:  
-  - probability of default next month,  
-  - client risk segment (GREEN / ORANGE / RED),  
-  - portfolio-level monitoring views.
+- **Input:** customer characteristics + past payment behaviour  
+- **Output:**
+  - probability of default next month,
+  - client risk segment (GREEN / ORANGE / RED),
+  - portfolio-level monitoring views (default rate, segment distribution, score distribution).
+
+Typical business questions this engine can answer:
+
+- *“Which 10% of clients are the riskiest if I want to reduce losses?”*  
+- *“What is the default rate in each segment (Green / Orange / Red)?”*  
+- *“For a given client, why is the score high or low?”*
 
 ---
 
@@ -32,8 +38,8 @@ This project simulates such an engine:
 
 **Source**
 
-- Kaggle: *Default of Credit Card Clients Dataset* (30 000 clients, Taiwan)
-- Original paper: “Default of credit card clients in Taiwan”
+- Kaggle – *Default of Credit Card Clients Dataset* (30 000 clients, Taiwan)  
+- Original paper: *Default of credit card clients in Taiwan*
 
 **Target**
 
@@ -43,18 +49,18 @@ This project simulates such an engine:
 
 **Main features used**
 
-- `LIMIT_BAL` – credit limit
-- `SEX`, `EDUCATION`, `MARRIAGE`, `AGE`
-- `PAY_0` … `PAY_6` – repayment status for the last 6 months
-- `BILL_AMT1` … `BILL_AMT6` – bill statements
-- `PAY_AMT1` … `PAY_AMT6` – past payments
+- `LIMIT_BAL` – credit limit  
+- `SEX`, `EDUCATION`, `MARRIAGE`, `AGE`  
+- `PAY_0` … `PAY_6` – repayment status for the last 6 months  
+- `BILL_AMT1` … `BILL_AMT6` – bill statements  
+- `PAY_AMT1` … `PAY_AMT6` – past payments  
 
-Plus two engineered features:
+**Engineered features**
 
-- `NB_MOIS_RETARD` – number of months with delay (PAY_* > 0)
-- `RETARD_MAX` – maximum delay in months
+- `NB_MOIS_RETARD` – number of months with delay (`PAY_* > 0`)  
+- `RETARD_MAX` – maximum delay in months over the last 6 months  
 
-You must download `UCI_Credit_Card.csv` from Kaggle and place it here:
+You must download the original file from Kaggle and place it here:
 
 ```text
 data/raw/UCI_Credit_Card.csv
